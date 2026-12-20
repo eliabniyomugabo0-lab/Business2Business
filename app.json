@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "B2B Mobile App",
+    "slug": "b2b-mobile-app",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.enterprise.b2bmobile",
+      "infoPlist": {
+        "NSCameraUsageDescription": "TradeHub needs camera access to scan warehouse SKUs, carton barcodes and pallet QR codes."
+      }
+    },
+    "android": {
+      "package": "com.enterprise.b2bmobile",
+      "adaptiveIcon": { "backgroundColor": "#0B132B" }
+    },
+    "web": {
+      "bundler": "metro",
+      "name": "TradeHub B2B",
+      "shortName": "TradeHub",
+      "description": "Multi-vendor wholesale catalog, quotes and ERP-synced orders. Works offline on any device.",
+      "lang": "en",
+      "scope": "/",
+      "startUrl": ".",
+      "display": "standalone",
+      "orientation": "any",
+      "themeColor": "#2563EB",
+      "backgroundColor": "#F8FAFC",
+      "preferRelatedApplications": false
+    },
+    "plugins": [],
+    "extra": {
+      "apiUrl": "http://localhost:3001/api"
+    }
+  }
+}

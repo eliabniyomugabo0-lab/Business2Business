@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>B2B Mobile App — Steps to Run & Features</title>
+<style>
+  :root { --bg:#0f172a; --card:#1e293b; --accent:#38bdf8; --green:#22c55e; --amber:#f59e0b; --text:#e2e8f0; --muted:#94a3b8; }
+  * { box-sizing:border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--text); }
+  header { padding:40px 24px 24px; text-align:center; background:linear-gradient(135deg,#0ea5e9,#6366f1); }
+  header h1 { margin:0; font-size:2rem; color:white; }
+  header p { color:#e0f2fe; margin:8px 0 0; }
+  .wrap { max-width:1000px; margin:-20px auto 60px; padding:0 20px; }
+  .card { background:var(--card); border-radius:16px; padding:24px; margin:16px 0; box-shadow:0 10px 30px rgba(0,0,0,.35); border:1px solid #334155; }
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  .tab { padding:10px 18px; border-radius:999px; border:1px solid #334155; background:#0b1220; color:var(--text); cursor:pointer; }
+  .tab.active { background:var(--accent); color:#06202e; font-weight:700; border-color:var(--accent); }
+  .panel { display:none; } .panel.active { display:block; animation:fade .25s ease; }
+  @keyframes fade { from{opacity:0; transform:translateY(6px)} to{opacity:1; transform:none} }
+  .step { display:flex; gap:14px; padding:14px; border:1px solid #334155; border-radius:12px; margin:10px 0; background:#0b1220; align-items:flex-start; }
+  .num { width:32px; height:32px; border-radius:50%; background:var(--accent); color:#06202e; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  code, pre { background:#020617; border:1px solid #334155; border-radius:8px; color:#7dd3fc; }
+  code { padding:2px 6px; } pre { padding:14px; overflow-x:auto; position:relative; }
+  .copy { position:absolute; top:8px; right:8px; background:var(--accent); border:none; border-radius:8px; padding:6px 10px; cursor:pointer; font-weight:700; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
+  .feat { background:#0b1220; border:1px solid #334155; border-radius:12px; padding:14px; }
+  .feat h4 { margin:0 0 6px; } .feat p { margin:0; color:var(--muted); font-size:.9rem; }
+  .badge { display:inline-block; font-size:.7rem; font-weight:800; padding:3px 10px; border-radius:999px; margin-bottom:8px; }
+  .done { background:rgba(34,197,94,.2); color:#86efac; border:1px solid var(--green); }
+  .next { background:rgba(245,158,11,.15); color:#fcd34d; border:1px solid var(--amber); }
+  .checklist label { display:flex; gap:10px; align-items:center; padding:10px; border:1px solid #334155; border-radius:10px; margin:8px 0; cursor:pointer; background:#0b1220; }
+  #progressBar { height:12px; background:#020617; border-radius:999px; overflow:hidden; border:1px solid #334155; }
+  #progressFill { height:100%; width:0%; background:linear-gradient(90deg,#22c55e,#38bdf8); transition:width .3s; }
+  input[type=text] { width:100%; padding:10px 12px; border-radius:10px; border:1px solid #334155; background:#020617; color:var(--text); margin:8px 0 12px; }
+  details { background:#0b1220; border:1px solid #334155; border-radius:10px; padding:12px 14px; margin:8px 0; }
+  summary { cursor:pointer; font-weight:600; }
+  .footer { text-align:center; color:var(--muted); font-size:.85rem; margin-top:20px; }
+  button.run { background:var(--green); border:none; padding:12px 20px; border-radius:10px; font-weight:800; cursor:pointer; }
+</style>
+</head>
+<body>
+<header>
+  <h1>🏭 B2B Mobile App — Run Guide</h1>
+  <p>React Native (Expo SDK 52) • Open-source headless • ERP-ready • D:\E-commerce_Projects\b2b-mobile-app</p>
+</header>
+
+<div class="wrap">
+  <div class="card">
+    <div id="progressBar"><div id="progressFill"></div></div>
+    <p id="progressText" style="color:#94a3b8">0% complete — check off steps as you go</p>
+    <div class="tabs">
+      <button class="tab active" data-tab="run">▶️ Steps to Run</button>
+      <button class="tab" data-tab="features">✨ Features</button>
+      <button class="tab" data-tab="config">🔧 Config & ERP</button>
+      <button class="tab" data-tab="help">🛟 Troubleshooting</button>
+    </div>
+
+    <!-- RUN -->
+    <div class="panel active" id="panel-run">
+      <input type="text" id="filter" placeholder="Filter steps... (e.g. expo, android)" oninput="filterSteps(this.value)" />
+      <div id="steps">
+        <div class="step" data-text="prereq node npm expo">
+          <div class="num">0</div>
+          <div><b>Prerequisites</b><br/>Node 18+ (you have <code>v24.21.0</code>), npm 10+, Expo Go app on your phone, same Wi-Fi for device + PC.
+          <pre>node --version<button class="copy" onclick="copy(this)">Copy</button><br/>npm --version</pre></div>
+        </div>
+        <div class="step" data-text="install dependencies">
+          <div class="num">1</div>
+          <div><b>Install dependencies</b> (2–4 min first time)
+          <pre>cd D:\E-commerce_Projects\b2b-mobile-app<br/>npm install --no-audit --no-fund<button class="copy" onclick="copy(this)">Copy</button></pre></div>
+        </div>
+        <div class="step" data-text="start expo dev server">
+          <div class="num">2</div>
+          <div><b>Start dev server</b>
+          <pre>npx expo start<button class="copy" onclick="copy(this)">Copy</button></pre>
+          Scan QR with <b>Expo Go</b> (Android) or Camera (iOS). For emulator press <code>a</code> (Android) / <code>i</code> (iOS).</div>
+        </div>
+        <div class="step" data-text="web android ios run">
+          <div class="num">3</div>
+          <div><b>Run targets</b>
+          <pre>npx expo start --android   # emulator<br/>npx expo start --ios       # mac only<br/>npx expo start --web       # browser preview<button class="copy" onclick="copy(this)">Copy</button></pre></div>
+        </div>
+        <div class="step" data-text="env api acl erp backend">
+          <div class="num">4</div>
+          <div><b>Point to backend (ACL)</b><br/>Default is <code>http://localhost:3001/api</code> (see <code>app.json → extra.apiUrl</code>). Override:
+          <pre>$env:EXPO_PUBLIC_API_URL="http://192.168.1.10:3001/api"; npx expo start<button class="copy" onclick="copy(this)">Copy</button></pre>
+          Use your LAN IP (not localhost) when testing on a physical phone.</div>
+        </div>
+        <div class="step" data-text="verify typescript checklist">
+          <div class="num">5</div>
+          <div><b>Verify</b>
+          <pre>npm run tsc<button class="copy" onclick="copy(this)">Copy</button></pre>
+          Catalog should load (or show "API unreachable" gracefully if backend is down — that is expected before Phase 0 ACL is up).</div>
+        </div>
+      </div>
+      <div class="card" style="background:#0b1220">
+        <h3>✅ Interactive checklist (saved automatically)</h3>
+        <div class="checklist" id="checklist">
+          <label><input type="checkbox" /> Node + npm verified</label>
+          <label><input type="checkbox" /> npm install completed</label>
+          <label><input type="checkbox" /> expo start shows QR</label>
+          <label><input type="checkbox" /> App opens in Expo Go / emulator</label>
+          <label><input type="checkbox" /> API URL configured (LAN IP for phone)</label>
+          <label><input type="checkbox" /> Catalog screen tested</label>
+        </div>
+        <button class="run" onclick="resetChecks()">Reset progress</button>
+      </div>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="panel" id="panel-features">
+      <h3>Included now (v0.1 scaffold)</h3>
+      <div class="grid">
+        <div class="feat"><span class="badge done">DONE</span><h4>📦 B2B Catalog</h4><p>FlatList + React Query, SKU/stock/price, retry + empty states. <code>src/screens/CatalogScreen.tsx</code></p></div>
+        <div class="feat"><span class="badge done">DONE</span><h4>📝 Quote / RFQ</h4><p>Tier-pricing placeholder wired to <code>POST /quotes</code>. Approval-chain ready.</p></div>
+        <div class="feat"><span class="badge done">DONE</span><h4>📑 Orders</h4><p>ERP-synced list via <code>GET /orders</code>, dual-write ready.</p></div>
+        <div class="feat"><span class="badge done">DONE</span><h4>🔌 API Client (ACL)</h4><p>Axios + timeout 15s, baseURL from <code>EXPO_PUBLIC_API_URL</code>. <code>src/api/client.ts</code></p></div>
+        <div class="feat"><span class="badge done">DONE</span><h4>👥 Session Store</h4><p>Zustand org/role/token. Keycloak-ready. <code>src/store/session.ts</code></p></div>
+        <div class="feat"><span class="badge done">DONE</span><h4>🧭 Navigation</h4><p>React Navigation stack, React Query provider, StatusBar.</p></div>
+      </div>
+      <h3>Coming next (roadmap)</h3>
+      <div class="grid">
+        <div class="feat"><span class="badge next">NEXT</span><h4>🔐 Keycloak Auth + MFA</h4><p>OIDC login, buyer-group roles, secure token storage (expo-secure-store).</p></div>
+        <div class="feat"><span class="badge next">NEXT</span><h4>🏪 Vendor Portal</h4><p>Onboarding, KYC, commissions, SLA tracking.</p></div>
+        <div class="feat"><span class="badge next">NEXT</span><h4>📴 Offline Cart + Sync</h4><p>AsyncStorage queue, outbox pattern, conflict resolution.</p></div>
+        <div class="feat"><span class="badge next">NEXT</span><h4>💳 Payments (Stripe/Adyen + M-Pesa/bank/net-30)</h4><p>Offline + credit-limit checks.</p></div>
+        <div class="feat"><span class="badge next">NEXT</span><h4>🔍 Meilisearch + Barcode</h4><p>&lt;150ms search, expo-camera SKU scan, ATP stock check.</p></div>
+        <div class="feat"><span class="badge next">NEXT</span><h4>📊 Observability</h4><p>Sentry + OpenTelemetry, LCP &lt;2s, API p95 &lt;300ms dashboards.</p></div>
+      </div>
+    </div>
+
+    <!-- CONFIG -->
+    <div class="panel" id="panel-config">
+      <h3>Key files</h3>
+      <pre>App.tsx                  # nav + query provider<br/>src/api/client.ts        # baseURL + fetchProducts/createQuote/fetchOrders<br/>src/store/session.ts     # zustand auth<br/>src/screens/*.tsx        # Catalog, Quote, Orders<br/>app.json                 # slug, bundle IDs, extra.apiUrl<button class="copy" onclick="copy(this)">Copy</button></pre>
+      <h3>Architecture</h3>
+      <pre>📱 Expo App  →  🔌 ACL (NestJS :3001)  →  🛒 Saleor/Oro CE + Postgres<br/>                          ↘ RabbitMQ/CDC → legacy ERP (Odoo/Sage/Tally)<button class="copy" onclick="copy(this)">Copy</button></pre>
+      <h3>Bundle IDs</h3>
+      <p>Android: <code>com.enterprise.b2bmobile</code> • iOS: <code>com.enterprise.b2bmobile</code> — needed for EAS builds / store submission.</p>
+    </div>
+
+    <!-- HELP -->
+    <div class="panel" id="panel-help">
+      <details open><summary>QR doesn't load on phone</summary>Use LAN IP not localhost. Same Wi-Fi. Try <code>npx expo start --tunnel</code>.</details>
+      <details><summary>npm install hangs / timeouts</summary>Run <code>npm install --no-audit --no-fund</code>, clear with <code>npm cache verify</code>, retry. Node 24 + npm 12 mismatch — consider <code>npm i -g npm@11</code>.</details>
+      <details><summary>"API unreachable" on Catalog</summary>Expected until ACL runs. Start backend on :3001 or set <code>EXPO_PUBLIC_API_URL</code> to reachable host.</details>
+      <details><summary>Android emulator won't open</summary>Install Android Studio + SDK, then press <code>a</code> in expo terminal.</details>
+      <details><summary>Type errors</summary>Run <code>npm run tsc</code> — all screens are strict TypeScript.</details>
+    </div>
+  </div>
+  <p class="footer">Double-click to open • No server needed • Progress auto-saves in browser • Generated for B2B modernization blueprint</p>
+</div>
+
+<script>
+  document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    document.getElementById('panel-' + b.dataset.tab).classList.add('active');
+  });
+  function copy(btn) {
+    const pre = btn.parentElement;
+    const text = pre.innerText.replace('Copy','').trim();
+    navigator.clipboard.writeText(text).then(() => {
+      btn.innerText = 'Copied!'; setTimeout(() => btn.innerText = 'Copy', 1200);
+    });
+  }
+  const boxes = [...document.querySelectorAll('#checklist input')];
+  function paint() {
+    const done = boxes.filter(b => b.checked).length;
+    const pct = Math.round(done / boxes.length * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressText').innerText = pct + '% complete — ' + done + '/' + boxes.length + ' steps done';
+    localStorage.setItem('b2b-run-checks', JSON.stringify(boxes.map(b => b.checked)));
+  }
+  boxes.forEach(b => b.onchange = paint);
+  function resetChecks() { boxes.forEach(b => b.checked = false); paint(); }
+  try {
+    const saved = JSON.parse(localStorage.getItem('b2b-run-checks') || '[]');
+    boxes.forEach((b, i) => b.checked = !!saved[i]); paint();
+  } catch(e) { paint(); }
+  function filterSteps(q) {
+    q = q.toLowerCase();
+    document.querySelectorAll('#steps .step').forEach(s => {
+      s.style.display = s.dataset.text.includes(q) || s.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
